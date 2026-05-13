@@ -23,8 +23,8 @@ Apache Kafka is an open-source, distributed event streaming platform used for hi
 
  [[1](https://www.linkedin.com/pulse/how-partition-consumer-groups-works-kafka-internally-which-ashish-sv6ec), [2](https://www.youtube.com/watch?v=ffg3czD26A0)]  
 
-## Here is a breakdown of the key concepts: 
-### 1. Partition 
+# Here is a breakdown of the key concepts: 
+## 1. Partition 
 A partition is a subset of a Kafka topic—a "commit log" that serves as the fundamental unit of parallelism and storage.    
 • **Data Structure:** Ordered, immutable sequences of records (messages) constantly appended to the end.   
 • **Scalability:** Topics are divided into multiple partitions to allow data processing to be spread across multiple brokers (servers), increasing throughput.    
@@ -35,7 +35,63 @@ A partition is a subset of a Kafka topic—a "commit log" that serves as the fun
 [7](https://medium.com/javarevisited/kafka-partitions-and-consumer-groups-in-6-mins-9e0e336c6c00), 
 [8](https://newrelic.com/blog/observability/effective-strategies-kafka-topic-partitioning)]  
 
-### 2. Consumer Group 
+Kafka partition strategies determine how producers distribute messages across topic partitions, balancing throughput, load, and ordering. Key strategies include using keys for ordering, Round Robin for even distribution, and sticky partitioning to improve batching efficiency. Proper strategies are essential for scaling consumer applications and maintaining performance. 
+
+[[1](https://medium.com/@deepakchandh/guide-to-kafka-partitioning-strategies-637c1cf3ccf1), 
+[2](https://newrelic.com/blog/observability/effective-strategies-kafka-topic-partitioning), 
+[3](https://www.redpanda.com/guides/kafka-tutorial-kafka-partition-strategy), 
+[4](https://www.openlogic.com/blog/kafka-partitions)]  
+This video explains the basics of Kafka partitioning: 
+### Core Partitioning Strategies 
+
+• **Key-Based Partitioning (Keyed Message):** Kafka hashes the message key and assigns it to a specific partition. All messages with the same key go to the same partition, guaranteeing ordered processing for that key.   
+• **Sticky Partitioning (Default - 2.4+):** For messages without a key, the Uniform Sticky Partitioner fills a batch for one partition, then "sticks" to it before moving to the next. This increases batch size, reduces latency, and lowers broker load.    
+• **Round Robin Partitioning:** Distributes messages evenly across all partitions one by one. Best for balancing load when ordering does not matter and keys are not used.   
+• **Custom Partitioning:** Allows developers to implement the  interface to define specific routing logic for complex business requirements.   
+[[1](https://medium.com/@deepakchandh/guide-to-kafka-partitioning-strategies-637c1cf3ccf1), 
+[3](https://www.redpanda.com/guides/kafka-tutorial-kafka-partition-strategy), 
+[4](https://www.openlogic.com/blog/kafka-partitions), 
+[5](https://www.confluent.io/blog/apache-kafka-producer-improvements-sticky-partitioner/)]  
+
+This video shows how key-based partitioning works: 
+### Factors Affecting Partitioning 
+
+• **Ordering Requirements:** If strict ordering is required, you must use a key-based partitioning strategy. 
+• **Throughput/Parallelism:** More partitions allow higher parallel consumption. Set the number of partitions based on expected volume and the number of consumers. 
+• **Broker Count:** A general rule of thumb is to set partition counts to a multiple of your broker count to balance the load evenly. 
+• **Preventing Skew:** If one key has much higher volume, it can create a "hot" partition, overwhelming a single consumer.    
+[[2](https://newrelic.com/blog/observability/effective-strategies-kafka-topic-partitioning), 
+[3](https://www.redpanda.com/guides/kafka-tutorial-kafka-partition-strategy), 
+[6](https://www.reddit.com/r/apachekafka/comments/1goigd1/kafka_topics_partition_best_practices/), 
+[7](https://oneuptime.com/blog/post/2026-01-25-kafka-topic-partition-strategies/view), 
+[8](https://activewizards.com/blog/kafka-topic-and-partition-strategy-a-deep-dive-into-design-for-scalability-and-performance#:~:text=Impact:%20If%20you%20have%20many%20unique%20keys,key%22)%2C%20that%20partition%20can%20become%20a%20bottleneck.)]  
+
+This video explains how partitioning impacts consumer parallel processing: 
+### Best Practices 
+
+• **Start Small:** Avoid over-partitioning initially, as reducing partition counts is not possible. 
+• **Monitor Balance:** Watch for skewed partitions where one broker is busier than others. 
+• **Use Keys Wisely:** Ensure the key has high cardinality to prevent all data from falling into one partition.    
+[[3](https://www.redpanda.com/guides/kafka-tutorial-kafka-partition-strategy), 
+[4](https://www.openlogic.com/blog/kafka-partitions), 
+[6](https://www.reddit.com/r/apachekafka/comments/1goigd1/kafka_topics_partition_best_practices/), 
+[7](https://oneuptime.com/blog/post/2026-01-25-kafka-topic-partition-strategies/view), 
+[9](https://oneuptime.com/blog/post/2026-01-21-handle-kafka-partition-hotspots/view#:~:text=Best%20Practices%20Design%20keys%20carefully%20:%20Use,:%20Implement%20load%2Daware%20partitioning%20Plan%20for%20growth)]  
+
+AI responses may include mistakes.
+
+[1] https://medium.com/@deepakchandh/guide-to-kafka-partitioning-strategies-637c1cf3ccf1
+[2] https://newrelic.com/blog/observability/effective-strategies-kafka-topic-partitioning
+[3] https://www.redpanda.com/guides/kafka-tutorial-kafka-partition-strategy
+[4] https://www.openlogic.com/blog/kafka-partitions
+[5] https://www.confluent.io/blog/apache-kafka-producer-improvements-sticky-partitioner/
+[6] https://www.reddit.com/r/apachekafka/comments/1goigd1/kafka_topics_partition_best_practices/
+[7] https://oneuptime.com/blog/post/2026-01-25-kafka-topic-partition-strategies/view
+[8] [https://activewizards.com/blog/kafka-topic-and-partition-strategy-a-deep-dive-into-design-for-scalability-and-performance](https://activewizards.com/blog/kafka-topic-and-partition-strategy-a-deep-dive-into-design-for-scalability-and-performance#:~:text=Impact:%20If%20you%20have%20many%20unique%20keys,key%22)%2C%20that%20partition%20can%20become%20a%20bottleneck.)
+[9] [https://oneuptime.com/blog/post/2026-01-21-handle-kafka-partition-hotspots/view](https://oneuptime.com/blog/post/2026-01-21-handle-kafka-partition-hotspots/view#:~:text=Best%20Practices%20Design%20keys%20carefully%20:%20Use,:%20Implement%20load%2Daware%20partitioning%20Plan%20for%20growth)
+
+
+## 2. Consumer Group 
 A consumer group is a set of consumers (subscribers) that work together to process messages from a topic. 
 
 • **Parallelism:** Each consumer in the group is assigned a subset of the topic's partitions to read from simultaneously.    
