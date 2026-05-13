@@ -3,25 +3,38 @@ Apache Kafka is an open-source, distributed event streaming platform used for hi
 
 ### Key Components and Concepts 
 
-• **Event Streaming:** Captures data in real-time from sources like databases, sensors, or mobile apps in the form of event streams. 
-• **Distributed Architecture:** Runs as a cluster of servers (brokers) that can span multiple data centers, ensuring high availability and scalability. 
-• **Topics/Logs:** Records are published to topics, which are partitioned for scalability and stored as immutable commit logs. 
-• **Producers & Consumers:** Producers send data to Kafka topics, and consumers read this data, allowing decoupled application communication. 
-• **Kafka Connect & Streams:** Kafka Connect enables integration with external systems, while Kafka Streams provides a library for processing data within Kafka. [[1](https://aws.amazon.com/what-is/apache-kafka/#:~:text=Apache%20Kafka%20is%20a%20distributed%20data%20store,and%20process%20the%20data%20sequentially%20and%20incrementally.), [2](https://en.wikipedia.org/wiki/Apache_Kafka), [3](https://www.ibm.com/think/topics/apache-kafka), [4](https://kafka.apache.org/intro/), [5](https://www.confluent.io/what-is-apache-kafka/), [6](https://cloud.google.com/learn/what-is-apache-kafka)]  
+• **Event Streaming:** Captures data in real-time from sources like databases, sensors, or mobile apps in the form of event streams.   
+• **Distributed Architecture:** Runs as a cluster of servers (brokers) that can span multiple data centers, ensuring high availability and scalability.   
+• **Topics/Logs:** Records are published to topics, which are partitioned for scalability and stored as immutable commit logs.   
+• **Producers & Consumers:** Producers send data to Kafka topics, and consumers read this data, allowing decoupled application communication.   
+• **Kafka Connect & Streams:** Kafka Connect enables integration with external systems, while Kafka Streams provides a library for processing data within Kafka.   
+ [[1](https://aws.amazon.com/what-is/apache-kafka/#:~:text=Apache%20Kafka%20is%20a%20distributed%20data%20store,and%20process%20the%20data%20sequentially%20and%20incrementally.), 
+[2](https://en.wikipedia.org/wiki/Apache_Kafka), [3](https://www.ibm.com/think/topics/apache-kafka), 
+[4](https://kafka.apache.org/intro/), [5](https://www.confluent.io/what-is-apache-kafka/), 
+[6](https://cloud.google.com/learn/what-is-apache-kafka)]  
 
 ### Key Capabilities 
 
-• **Real-time Processing:** Processes data as it occurs rather than in batches. 
-• **Durability:** Stores records reliably on disk and replicates them to prevent data loss. 
-• **High Throughput:** Handles large volumes of data with low latency. [[1](https://aws.amazon.com/what-is/apache-kafka/#:~:text=Apache%20Kafka%20is%20a%20distributed%20data%20store,and%20process%20the%20data%20sequentially%20and%20incrementally.), [2](https://en.wikipedia.org/wiki/Apache_Kafka), [5](https://www.confluent.io/what-is-apache-kafka/), [7](https://www.qlik.com/us/streaming-data/apache-kafka#:~:text=Apache%20Kafka%20is%20an%20open%2Dsource%20distributed%20event,store%20and%20analyze%20historical%20and%20real%2Dtime%20data.)]  
+• **Real-time Processing:** Processes data as it occurs rather than in batches.   
+• **Durability:** Stores records reliably on disk and replicates them to prevent data loss.   
+• **High Throughput:** Handles large volumes of data with low latency.    
+[[1](https://aws.amazon.com/what-is/apache-kafka/#:~:text=Apache%20Kafka%20is%20a%20distributed%20data%20store,and%20process%20the%20data%20sequentially%20and%20incrementally.), 
+[2](https://en.wikipedia.org/wiki/Apache_Kafka), 
+[5](https://www.confluent.io/what-is-apache-kafka/), 
+[7](https://www.qlik.com/us/streaming-data/apache-kafka#:~:text=Apache%20Kafka%20is%20an%20open%2Dsource%20distributed%20event,store%20and%20analyze%20historical%20and%20real%2Dtime%20data.)]  
 
 ### Common Use Cases 
 
-• **Data Pipelines:** Moving data between systems, such as aggregating logs or user activity data. 
-• **Real-time Analytics:** Processing streaming data immediately to derive insights or update dashboards. 
-• **Event Sourcing:** Storing state changes in a system in order. [[1](https://aws.amazon.com/what-is/apache-kafka/#:~:text=Apache%20Kafka%20is%20a%20distributed%20data%20store,and%20process%20the%20data%20sequentially%20and%20incrementally.), [3](https://www.ibm.com/think/topics/apache-kafka), [8](https://subham-pal.medium.com/apache-kafka-7a6659d82fa2#:~:text=Use%20Cases%20of%20Apache%20Kafka%20Real%2Dtime%20data,make%20it%20available%20for%20analysis%20and%20monitoring.), [9](https://dzone.com/articles/real-time-analytics-1#:~:text=Data%20pipelines%20are%20responsible%20for%20ingesting%20data,data%20as%20an%20event%20from%20Apache%20Kafka.), [10](https://www.getorchestra.io/guides/apache-kafka-the-consumer#:~:text=Real%2DTime%20Analytics:%20Processing%20streams%20of%20data%20for%20real%2Dtime%20analytics%20and%20insights.)]  
+• **Data Pipelines:** Moving data between systems, such as aggregating logs or user activity data.   
+• **Real-time Analytics:** Processing streaming data immediately to derive insights or update dashboards.   
+• **Event Sourcing:** Storing state changes in a system in order.   
+[[1](https://aws.amazon.com/what-is/apache-kafka/#:~:text=Apache%20Kafka%20is%20a%20distributed%20data%20store,and%20process%20the%20data%20sequentially%20and%20incrementally.), 
+[3](https://www.ibm.com/think/topics/apache-kafka), [8](https://subham-pal.medium.com/apache-kafka-7a6659d82fa2#:~:text=Use%20Cases%20of%20Apache%20Kafka%20Real%2Dtime%20data,make%20it%20available%20for%20analysis%20and%20monitoring.), 
+[9](https://dzone.com/articles/real-time-analytics-1#:~:text=Data%20pipelines%20are%20responsible%20for%20ingesting%20data,data%20as%20an%20event%20from%20Apache%20Kafka.), 
+[10](https://www.getorchestra.io/guides/apache-kafka-the-consumer#:~:text=Real%2DTime%20Analytics:%20Processing%20streams%20of%20data%20for%20real%2Dtime%20analytics%20and%20insights.)]  
 
- [[1](https://www.linkedin.com/pulse/how-partition-consumer-groups-works-kafka-internally-which-ashish-sv6ec), [2](https://www.youtube.com/watch?v=ffg3czD26A0)]  
+ [[1](https://www.linkedin.com/pulse/how-partition-consumer-groups-works-kafka-internally-which-ashish-sv6ec), 
+[2](https://www.youtube.com/watch?v=ffg3czD26A0)]  
 
 # Here is a breakdown of the key concepts: 
 ## 1. Partition 
