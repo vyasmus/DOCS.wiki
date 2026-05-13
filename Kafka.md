@@ -25,7 +25,7 @@ Apache Kafka is an open-source, distributed event streaming platform used for hi
 
 ## Here is a breakdown of the key concepts: 
 ### 1. Partition 
-A partition is a subset of a Kafka topic—a "commit log" that serves as the fundamental unit of parallelism and storage. 
+A partition is a subset of a Kafka topic—a "commit log" that serves as the fundamental unit of parallelism and storage.    
 • **Data Structure:** Ordered, immutable sequences of records (messages) constantly appended to the end.   
 • **Scalability:** Topics are divided into multiple partitions to allow data processing to be spread across multiple brokers (servers), increasing throughput.    
 • **Replication:** Each partition is replicated across nodes to provide fault tolerance; if one broker fails, another takes over.    
