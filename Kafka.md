@@ -41,7 +41,7 @@ A consumer group is a set of consumers (subscribers) that work together to proce
 • **Parallelism:** Each consumer in the group is assigned a subset of the topic's partitions to read from simultaneously.    
 • **Load Balancing:** Kafka ensures that each partition is consumed by exactly one consumer in the group, ensuring that messages are not processed twice within the same application.    
 • **Scaling:** To scale your application, you add more consumers (up to the total number of partitions) to the group.    
-• **Group ID:** All consumers in the same group share a common.    
+• **Group ID:** All consumers in the same group share a common group.id   
 [[1](https://www.linkedin.com/pulse/how-partition-consumer-groups-works-kafka-internally-which-ashish-sv6ec), 
 [7](https://medium.com/javarevisited/kafka-partitions-and-consumer-groups-in-6-mins-9e0e336c6c00), 
 [9](https://docs.confluent.io/kafka/design/consumer-design.html), 
