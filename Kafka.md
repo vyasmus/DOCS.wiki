@@ -56,10 +56,10 @@ This video explains the basics of Kafka partitioning:
 This video shows how key-based partitioning works: 
 ### Factors Affecting Partitioning 
 
-• **Ordering Requirements:** If strict ordering is required, you must use a key-based partitioning strategy. 
-• **Throughput/Parallelism:** More partitions allow higher parallel consumption. Set the number of partitions based on expected volume and the number of consumers. 
-• **Broker Count:** A general rule of thumb is to set partition counts to a multiple of your broker count to balance the load evenly. 
-• **Preventing Skew:** If one key has much higher volume, it can create a "hot" partition, overwhelming a single consumer.    
+• **Ordering Requirements:** If strict ordering is required, you must use a key-based partitioning strategy.    
+• **Throughput/Parallelism:** More partitions allow higher parallel consumption. Set the number of partitions based on expected volume and the number of consumers.   
+• **Broker Count:** A general rule of thumb is to set partition counts to a multiple of your broker count to balance the load evenly.   
+• **Preventing Skew:** If one key has much higher volume, it can create a "hot" partition, overwhelming a single consumer.      
 [[2](https://newrelic.com/blog/observability/effective-strategies-kafka-topic-partitioning), 
 [3](https://www.redpanda.com/guides/kafka-tutorial-kafka-partition-strategy), 
 [6](https://www.reddit.com/r/apachekafka/comments/1goigd1/kafka_topics_partition_best_practices/), 
@@ -69,9 +69,9 @@ This video shows how key-based partitioning works:
 This video explains how partitioning impacts consumer parallel processing: 
 ### Best Practices 
 
-• **Start Small:** Avoid over-partitioning initially, as reducing partition counts is not possible. 
-• **Monitor Balance:** Watch for skewed partitions where one broker is busier than others. 
-• **Use Keys Wisely:** Ensure the key has high cardinality to prevent all data from falling into one partition.    
+• **Start Small:** Avoid over-partitioning initially, as reducing partition counts is not possible.    
+• **Monitor Balance:** Watch for skewed partitions where one broker is busier than others.    
+• **Use Keys Wisely:** Ensure the key has high cardinality to prevent all data from falling into one partition.      
 [[3](https://www.redpanda.com/guides/kafka-tutorial-kafka-partition-strategy), 
 [4](https://www.openlogic.com/blog/kafka-partitions), 
 [6](https://www.reddit.com/r/apachekafka/comments/1goigd1/kafka_topics_partition_best_practices/), 
